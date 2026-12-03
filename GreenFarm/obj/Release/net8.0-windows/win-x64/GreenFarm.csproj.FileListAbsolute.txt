@@ -1,0 +1,12 @@
+C:\Users\ggg\Downloads\GreenFarm_GitHub_Repository_FIXED\GreenFarm_GitHub\GreenFarm\obj\Release\net8.0-windows\win-x64\GreenFarm.csproj.AssemblyReference.cache
+C:\Users\ggg\Downloads\GreenFarm_GitHub_Repository_FIXED\GreenFarm_GitHub\GreenFarm\obj\Release\net8.0-windows\win-x64\MainWindow.baml
+C:\Users\ggg\Downloads\GreenFarm_GitHub_Repository_FIXED\GreenFarm_GitHub\GreenFarm\obj\Release\net8.0-windows\win-x64\App.baml
+C:\Users\ggg\Downloads\GreenFarm_GitHub_Repository_FIXED\GreenFarm_GitHub\GreenFarm\obj\Release\net8.0-windows\win-x64\MainWindow.g.cs
+C:\Users\ggg\Downloads\GreenFarm_GitHub_Repository_FIXED\GreenFarm_GitHub\GreenFarm\obj\Release\net8.0-windows\win-x64\App.g.cs
+C:\Users\ggg\Downloads\GreenFarm_GitHub_Repository_FIXED\GreenFarm_GitHub\GreenFarm\obj\Release\net8.0-windows\win-x64\GreenFarm_Content.g.cs
+C:\Users\ggg\Downloads\GreenFarm_GitHub_Repository_FIXED\GreenFarm_GitHub\GreenFarm\obj\Release\net8.0-windows\win-x64\GreenFarm_MarkupCompile.cache
+C:\Users\ggg\Downloads\GreenFarm_GitHub_Repository_FIXED\GreenFarm_GitHub\GreenFarm\obj\Release\net8.0-windows\win-x64\GreenFarm.g.resources
+C:\Users\ggg\Downloads\GreenFarm_GitHub_Repository_FIXED\GreenFarm_GitHub\GreenFarm\obj\Release\net8.0-windows\win-x64\GreenFarm.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ggg\Downloads\GreenFarm_GitHub_Repository_FIXED\GreenFarm_GitHub\GreenFarm\obj\Release\net8.0-windows\win-x64\GreenFarm.AssemblyInfoInputs.cache
+C:\Users\ggg\Downloads\GreenFarm_GitHub_Repository_FIXED\GreenFarm_GitHub\GreenFarm\obj\Release\net8.0-windows\win-x64\GreenFarm.AssemblyInfo.cs
+C:\Users\ggg\Downloads\GreenFarm_GitHub_Repository_FIXED\GreenFarm_GitHub\GreenFarm\obj\Release\net8.0-windows\win-x64\GreenFarm.csproj.CoreCompileInputs.cache
