@@ -38,17 +38,9 @@ dotnet restore GreenFarm/GreenFarm.csproj
 dotnet run --project GreenFarm/GreenFarm.csproj
 ```
 
-## 4. Сборка автономного EXE для Windows x64
-На Windows установите .NET 8 SDK, настройте `GreenFarm/appsettings.local.json`, затем:
-- дважды щёлкните `СОБРАТЬ_EXE.bat`, или
-- откройте PowerShell в корне проекта и выполните:
-```powershell
-.\publish-windows.ps1
-```
 
-Результат: `publish/win-x64/GreenFarm.exe`. Это self-contained сборка; отдельная установка .NET Runtime на целевом ПК не нужна. SQL Server по-прежнему необходим.
 
-## 5. GitHub
+## 4. GitHub
 Инструкция по созданию репозитория и публикации проекта находится в `GITHUB_ЗАГРУЗКА.md`.
 После загрузки в ветку `main` GitHub Actions автоматически соберёт Windows-приложение. Готовый артефакт `GreenFarm-win-x64` можно скачать в успешном запуске workflow на вкладке **Actions**.
 
