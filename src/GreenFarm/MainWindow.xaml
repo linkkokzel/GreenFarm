@@ -1,0 +1,358 @@
+<Window x:Class="GreenFarm.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="GreenFarm — учёт тепличного хозяйства"
+        Height="760"
+        Width="1180"
+        MinWidth="960"
+        MinHeight="640"
+        WindowStartupLocation="CenterScreen"
+        Background="#F4F7F3"
+        Language="ru-RU">
+
+    <!-- Оформление элементов -->
+    <Window.Resources>
+
+        <Style TargetType="Button">
+            <Setter Property="Padding" Value="14,8"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+            <Setter Property="Background" Value="#DCEBDB"/>
+            <Setter Property="BorderBrush" Value="#BFD0BE"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="MinHeight" Value="38"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Padding" Value="6"/>
+            <Setter Property="Margin" Value="0,4,10,0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="MinHeight" Value="34"/>
+        </Style>
+
+        <Style TargetType="ComboBox">
+            <Setter Property="Padding" Value="6"/>
+            <Setter Property="Margin" Value="0,4,10,0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="MinHeight" Value="34"/>
+        </Style>
+
+        <Style TargetType="DatePicker">
+            <Setter Property="Padding" Value="4"/>
+            <Setter Property="Margin" Value="0,4,10,0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="MinHeight" Value="34"/>
+        </Style>
+
+        <Style TargetType="TextBlock" x:Key="FieldLabel">
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#214A32"/>
+            <Setter Property="Margin" Value="0,0,0,2"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+
+        <Style TargetType="GroupBox">
+            <Setter Property="Margin" Value="0,0,0,10"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#DCEBDB"/>
+            <Setter Property="Foreground" Value="#214A32"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="10,8"/>
+        </Style>
+
+    </Window.Resources>
+
+    <!-- Основная структура окна -->
+    <Grid Margin="18">
+
+        <Grid.RowDefinitions>
+            <!-- Заголовок -->
+            <RowDefinition Height="Auto"/>
+
+            <!-- Разделы и поиск -->
+            <RowDefinition Height="Auto"/>
+
+            <!-- Таблица занимает свободное место -->
+            <RowDefinition Height="*"/>
+
+            <!-- Форма и кнопки всегда видны -->
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок программы -->
+        <StackPanel Grid.Row="0"
+                    Margin="0,0,0,10">
+
+            <TextBlock Text="GreenFarm"
+                       FontSize="32"
+                       FontWeight="Bold"
+                       Foreground="#235B38"/>
+
+            <TextBlock Text="Учёт тепличного хозяйства"
+                       FontSize="16"
+                       Margin="0,4,0,0"
+                       Foreground="#4C5A4E"/>
+
+        </StackPanel>
+
+        <!-- Разделы, поиск и фильтрация -->
+        <GroupBox Grid.Row="1"
+                  Header="1. Выбор раздела и поиск">
+
+            <Grid>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Выбор раздела -->
+                <StackPanel Grid.Column="0">
+
+                    <TextBlock Text="Раздел"
+                               Style="{StaticResource FieldLabel}"/>
+
+                    <ComboBox x:Name="Section"
+                              SelectionChanged="SectionChanged">
+
+                        <ComboBoxItem Content="Теплицы"/>
+                        <ComboBoxItem Content="Участки"/>
+                        <ComboBoxItem Content="Культуры"/>
+                        <ComboBoxItem Content="Посадки"/>
+                        <ComboBoxItem Content="Расход ресурсов"/>
+                        <ComboBoxItem Content="Урожай"/>
+                        <ComboBoxItem Content="Отчёт"/>
+
+                    </ComboBox>
+
+                </StackPanel>
+
+                <!-- Поиск -->
+                <StackPanel Grid.Column="1">
+
+                    <TextBlock x:Name="SearchLabel"
+                               Text="Поиск"
+                               Style="{StaticResource FieldLabel}"/>
+
+                    <TextBox x:Name="Search"
+                             ToolTip="Введите текст для поиска"/>
+
+                </StackPanel>
+
+                <!-- Фильтр -->
+                <StackPanel Grid.Column="2">
+
+                    <TextBlock x:Name="FilterLabel"
+                               Text="Фильтр"
+                               Style="{StaticResource FieldLabel}"/>
+
+                    <ComboBox x:Name="Filter"
+                              SelectedIndex="0">
+
+                        <ComboBoxItem Content="Все"/>
+                        <ComboBoxItem Content="Активные"/>
+                        <ComboBoxItem Content="Завершённые"/>
+
+                    </ComboBox>
+
+                </StackPanel>
+
+                <!-- Кнопка поиска -->
+                <StackPanel Grid.Column="3"
+                            VerticalAlignment="Bottom">
+
+                    <Button Content="Обновить список"
+                            Click="RefreshClick"
+                            Margin="0,4,0,0"/>
+
+                </StackPanel>
+
+            </Grid>
+
+        </GroupBox>
+
+        <!-- Таблица с записями -->
+        <GroupBox Grid.Row="2"
+                  Header="2. Список записей">
+
+            <Grid>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Подсказка -->
+                <TextBlock x:Name="Hint"
+                           Grid.Row="0"
+                           TextWrapping="Wrap"
+                           Foreground="#4C5A4E"
+                           FontWeight="Normal"
+                           Margin="0,0,0,8"/>
+
+                <!-- Таблица -->
+                <DataGrid x:Name="GridData"
+                          Grid.Row="1"
+                          AutoGenerateColumns="True"
+                          IsReadOnly="True"
+                          CanUserAddRows="False"
+                          SelectionMode="Single"
+                          SelectionChanged="RowChanged"
+                          Background="White"
+                          AlternatingRowBackground="#F0F5EF"
+                          ColumnWidth="*"
+                          RowHeight="34"
+                          FontSize="14"
+                          FontWeight="Normal"
+                          HeadersVisibility="Column"
+                          GridLinesVisibility="Horizontal"
+                          HorizontalGridLinesBrush="#DCE5DC"
+                          BorderBrush="#BFD0BE"
+                          BorderThickness="1"
+                          VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Auto"/>
+
+            </Grid>
+
+        </GroupBox>
+
+        <!-- Нижняя форма -->
+        <GroupBox Grid.Row="3"
+                  Header="3. Управление записями"
+                  Margin="0">
+
+            <StackPanel>
+
+                <TextBlock Text="Заполните необходимые поля и нажмите нужную кнопку."
+                           TextWrapping="Wrap"
+                           Foreground="#4C5A4E"
+                           FontWeight="Normal"
+                           Margin="0,0,0,10"/>
+
+                <!-- Поля для ввода -->
+                <UniformGrid Columns="3"
+                             Margin="0,0,0,10">
+
+                    <!-- Первое поле -->
+                    <StackPanel x:Name="FieldAContainer"
+                                Margin="0,0,10,8">
+
+                        <TextBlock x:Name="LabelA"
+                                   Text="Название"
+                                   Style="{StaticResource FieldLabel}"/>
+
+                        <TextBox x:Name="A"/>
+
+                    </StackPanel>
+
+                    <!-- Второе поле -->
+                    <StackPanel x:Name="FieldBContainer"
+                                Margin="0,0,10,8">
+
+                        <TextBlock x:Name="LabelB"
+                                   Text="Значение"
+                                   Style="{StaticResource FieldLabel}"/>
+
+                        <TextBox x:Name="B"/>
+
+                    </StackPanel>
+
+                    <!-- Третье поле -->
+                    <StackPanel x:Name="FieldCContainer"
+                                Margin="0,0,10,8">
+
+                        <TextBlock x:Name="LabelC"
+                                   Text="Количество"
+                                   Style="{StaticResource FieldLabel}"/>
+
+                        <TextBox x:Name="C"/>
+
+                    </StackPanel>
+
+                    <!-- Выбор даты -->
+                    <StackPanel x:Name="FieldDateContainer"
+                                Margin="0,0,10,8">
+
+                        <TextBlock x:Name="LabelDate"
+                                   Text="Дата"
+                                   Style="{StaticResource FieldLabel}"/>
+
+                        <DatePicker x:Name="Day"
+                                    SelectedDateFormat="Short"/>
+
+                    </StackPanel>
+
+                    <!-- Выбор ресурса -->
+                    <StackPanel x:Name="FieldResourceContainer"
+                                Margin="0,0,10,8">
+
+                        <TextBlock x:Name="LabelResource"
+                                   Text="Тип ресурса"
+                                   Style="{StaticResource FieldLabel}"/>
+
+                        <ComboBox x:Name="ResourceType"
+                                  SelectedIndex="0">
+
+                            <ComboBoxItem Content="Вода (л)"/>
+                            <ComboBoxItem Content="Удобрение (кг)"/>
+
+                        </ComboBox>
+
+                    </StackPanel>
+
+                </UniformGrid>
+
+                <!-- Кнопки управления -->
+                <WrapPanel Margin="0,0,0,10">
+
+                    <Button x:Name="Add"
+                            Content="Добавить"
+                            Click="AddClick"
+                            Background="#DCEBDB"
+                            MinWidth="180"
+                            FontWeight="SemiBold"/>
+
+                    <Button x:Name="Edit"
+                            Content="Изменить выбранную запись"
+                            Click="EditClick"
+                            Background="#E7EDF5"
+                            MinWidth="220"/>
+
+                    <Button x:Name="Delete"
+                            Content="Удалить выбранную запись"
+                            Click="DeleteClick"
+                            Background="#F5DFDF"
+                            MinWidth="220"/>
+
+                </WrapPanel>
+
+                <!-- Сообщение о результате -->
+                <Border Background="#EAF4E8"
+                        BorderBrush="#BFD0BE"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        Padding="10">
+
+                    <TextBlock x:Name="Status"
+                               Text="Программа готова к работе"
+                               TextWrapping="Wrap"
+                               Foreground="#214A32"
+                               FontWeight="Normal"/>
+
+                </Border>
+
+            </StackPanel>
+
+        </GroupBox>
+
+    </Grid>
+
+</Window>
